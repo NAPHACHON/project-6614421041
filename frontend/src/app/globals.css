@@ -1,0 +1,39 @@
+@import "tailwindcss";
+
+:root {
+  --background: #0a0a0a;
+  --foreground: #ededed;
+  --primary: #e11d48; /* Crimson/Red */
+  --secondary: #404040; /* Gray for booked seats */
+  --accent: #facc15; /* Golden for selections and highlights */
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Glassmorphism utility */
+.glass {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 1rem;
+}
+
+/* Movie Card Hover */
+.movie-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px -5px rgba(225, 29, 72, 0.3);
+}
+
+/* Seat Transitions */
+.seat {
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.seat:hover:not(.booked) {
+  transform: scale(1.1);
+  background-color: var(--accent);
+}
